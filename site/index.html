@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <title>Defensores del Núcleo · Cooperativo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand-mark">✦</div>
+    <div>
+      <p class="eyebrow">MISIÓN COOPERATIVA · ARCADE 2D</p>
+      <h1>DEFENSORES <span>DEL NÚCLEO</span></h1>
+    </div>
+    <div class="top-tag">TODOS JUNTOS</div>
+  </header>
+
+  <main class="shell">
+    <section id="startScreen" class="start-screen">
+      <div class="hero-copy">
+        <div class="status-pill"><span class="pulse"></span> PROTOCOLO DE DEFENSA ACTIVADO</div>
+        <h2>Una misión.<br><em>Todo el equipo.</em></h2>
+        <p>Los invasores se acercan al núcleo. Muévanse, apunten y disparen para protegerlo. ¡La energía y el objetivo son compartidos!</p>
+      </div>
+
+      <div class="entry-grid">
+        <article class="entry-card teacher-card">
+          <div class="card-icon">⌂</div>
+          <p class="card-kicker">PANEL DEL DOCENTE</p>
+          <h3>Crear una sala</h3>
+          <p>Iniciá la partida en esta computadora y compartí el código con la clase.</p>
+          <label class="field-label" for="teacherName">Tu nombre (opcional)</label>
+          <input id="teacherName" maxlength="16" placeholder="Docente" autocomplete="off">
+          <label class="field-label" for="teacherPin">Clave docente</label>
+          <input id="teacherPin" type="password" maxlength="40" placeholder="La clave configurada en Render" autocomplete="current-password">
+          <button id="createBtn" class="btn btn-primary">CREAR SALA <span>→</span></button>
+        </article>
+
+        <article class="entry-card player-card">
+          <div class="card-icon">✧</div>
+          <p class="card-kicker">JUGADORES</p>
+          <h3>Unirse a una sala</h3>
+          <p>Ingresá el código que aparece en la pantalla del docente.</p>
+          <label class="field-label" for="playerName">Tu nombre o apodo</label>
+          <input id="playerName" maxlength="16" placeholder="Ej. Explorador 1" autocomplete="off">
+          <label class="field-label" for="roomCode">Código de sala</label>
+          <input id="roomCode" class="code-input" maxlength="5" placeholder="ABCDE" autocomplete="off" autocapitalize="characters">
+          <button id="joinBtn" class="btn btn-secondary">UNIRME A LA MISIÓN <span>→</span></button>
+        </article>
+      </div>
+
+      <div class="demo-strip">
+        <div class="demo-copy"><span class="demo-icon">▶</span><div><strong>¿Querés mostrar cómo se juega sin conectar a nadie?</strong><small>Probá una demostración en esta computadora con compañeros virtuales. No necesita red.</small></div></div>
+        <button id="demoBtn" class="btn btn-quiet">INICIAR DEMO</button>
+      </div>
+      <p id="entryStatus" class="entry-status" role="status"></p>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden">
+      <div class="game-head">
+        <div class="mission-title"><span class="live-dot"></span><div><small id="modeLabel">SALA DE CLASE</small><h2 id="gameHeading">Defiendan el núcleo</h2></div></div>
+        <div class="room-chip"><small>CÓDIGO DE SALA</small><strong id="roomCodeDisplay">—</strong><button id="copyCodeBtn" title="Copiar código" aria-label="Copiar código">▣</button></div>
+      </div>
+
+      <div class="game-layout">
+        <div class="arena-wrap">
+          <div class="hud-row">
+            <div class="hud-stat"><small>ENERGÍA DEL NÚCLEO</small><strong><span id="baseHpText">100</span><i>%</i></strong><div class="meter"><span id="baseHpBar"></span></div></div>
+            <div class="hud-stat compact"><small>PUNTOS DEL EQUIPO</small><strong id="scoreText">0000</strong></div>
+            <div class="hud-stat compact"><small>OLEADA</small><strong id="waveText">01</strong></div>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="gameCanvas" width="1000" height="700" aria-label="Campo de juego. Usá WASD o las flechas para moverte y el mouse o espacio para disparar."></canvas>
+            <div id="canvasOverlay" class="canvas-overlay">
+              <div class="overlay-card"><span class="overlay-symbol">✦</span><h3 id="overlayTitle">Sala preparada</h3><p id="overlayText">Esperando a que se una el equipo.</p></div>
+            </div>
+          </div>
+          <div class="control-hint"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas <b>MOVER</b></span><span><kbd>ESPACIO</kbd> o clic sostenido <b>DISPARAR</b></span></div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="panel-block roster-block"><div class="panel-heading"><h3>EL EQUIPO</h3><span id="playerCount" class="count-pill">0</span></div><p id="rosterHint" class="panel-sub">Los jugadores aparecerán acá.</p><ul id="playerList" class="player-list"></ul></div>
+          <div id="teacherControls" class="panel-block teacher-controls hidden"><div class="panel-heading"><h3>CONTROL DOCENTE</h3><span class="tiny-lock">◆</span></div><p class="panel-sub">Vos decidís cuándo comienza y cuándo se pausa la misión.</p><button id="startGameBtn" class="btn btn-primary full">▶ COMENZAR MISIÓN</button><button id="pauseGameBtn" class="btn btn-secondary full hidden">Ⅱ PAUSAR</button><button id="resumeGameBtn" class="btn btn-secondary full hidden">▶ CONTINUAR</button><button id="resetGameBtn" class="btn btn-outline full">↻ REINICIAR PARTIDA</button></div>
+          <div class="panel-block objective-block"><div class="panel-heading"><h3>OBJETIVO COMÚN</h3></div><div class="objective-icon">◉</div><strong>Protejan el núcleo</strong><p>Los invasores vienen desde los bordes. Eviten que alcancen el centro y sumen puntos entre todos.</p></div>
+          <div class="connection-note"><span class="connection-dot"></span><span id="connectionText">Conectando...</span></div>
+          <button id="leaveBtn" class="btn btn-quiet full">SALIR DE LA SALA</button>
+        </aside>
+      </div>
+      <div class="mobile-controls" aria-label="Controles táctiles"><div class="dpad"><button data-key="up" aria-label="Arriba">▲</button><div><button data-key="left" aria-label="Izquierda">◀</button><button data-key="down" aria-label="Abajo">▼</button><button data-key="right" aria-label="Derecha">▶</button></div></div><button id="touchFire" class="fire-pad">DISPARAR</button></div>
+    </section>
+  </main>
+
+  <footer><span>DEFENSORES DEL NÚCLEO</span><span>UN JUEGO COOPERATIVO PARA EL AULA</span></footer>
+  <script src="config.js"></script>
+  <script src="game.js" defer></script>
+</body>
+</html>
