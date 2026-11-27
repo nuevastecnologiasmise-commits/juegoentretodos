@@ -4,5 +4,5 @@
   por la dirección pública del servicio, usando wss://
 */
 window.GAME_CONFIG = {
-  websocketUrl: "https://defensores-del-nucleo-backend.onrender.com"
+  websocketUrl: "wss://defensores-del-nucleo-backend.onrender.com"
 };
